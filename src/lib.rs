@@ -504,11 +504,12 @@ pub struct VersionCheckResponse {
     pub url: String,
 }
 
-pub const VER_TYPE_RUSTDESK_CLIENT: &str = "rustdesk-client";
-pub const VER_TYPE_RUSTDESK_SERVER: &str = "rustdesk-server";
+pub const VER_TYPE_RUSTDESK_CLIENT: &str = "client";
+pub const VER_TYPE_RUSTDESK_SERVER: &str = "server";
 
 pub fn version_check_request(typ: String) -> (VersionCheckRequest, String) {
-    const URL: &str = "https://api.rustdesk.com/version/latest";
+    // AI Worker Viewer runs no version-check service; callers treat an empty URL as "off".
+    const URL: &str = "";
 
     use sysinfo::System;
     let system = System::new();
